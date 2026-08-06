@@ -24,3 +24,7 @@ export type ProductInquiry = {
 }
 
 export type InquiryErrors = Partial<Record<keyof InquiryCustomer | 'reasons', string>>
+
+export type ContactConfig = {
+  whatsappNumber: string
+}

@@ -1,4 +1,4 @@
-.product-detail { min-height: 100vh; color: #edf1f4; background: #090d12; }
+.product-detail { min-height: 100vh; min-height: 100dvh; color: #edf1f4; background: #090d12; }
 .product-detail__shell { width: min(100%, 1500px); margin: auto; padding: 32px clamp(20px, 5vw, 72px) 110px; }
 .product-detail__header { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-bottom: 24px; border-bottom: 1px solid rgb(255 255 255 / 12%); }
 .product-detail__header nav { display: flex; flex-wrap: wrap; gap: 8px; color: #84909a; font: 0.66rem ui-monospace, monospace; text-transform: uppercase; }
@@ -56,6 +56,6 @@
 .product-detail__mobile-cta { display: none; }
 .product-detail :is(button,input,select,summary):focus-visible { outline: 2px solid #ef5a4e; outline-offset: 3px; }
 @media(max-width:900px){.product-detail__hero{grid-template-columns:1fr}.product-specifications__grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:640px){.product-detail__shell{padding:20px 18px 100px}.product-detail__header{align-items:flex-start}.product-detail__header nav{display:none}.product-detail__hero{padding:38px 0}.product-info__actions{flex-direction:column}.product-compatibility{padding:18px}.product-specifications__grid{grid-template-columns:1fr}.product-detail__mobile-cta{position:fixed;z-index:8;right:14px;bottom:14px;left:14px;display:block;min-height:52px;border:1px solid #d45247;color:#fff;background:#ae342c}}
+@media(max-width:640px){.product-detail__shell{padding:20px 18px calc(100px + env(safe-area-inset-bottom))}.product-detail__header{align-items:flex-start}.product-detail__header nav{display:none}.product-detail__hero{padding:38px 0}.product-info__actions{flex-direction:column}.product-compatibility{padding:18px}.product-specifications__grid{grid-template-columns:1fr}.product-detail__mobile-cta{position:fixed;z-index:8;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));left:max(14px,env(safe-area-inset-left));display:block;min-height:52px;border:1px solid #d45247;color:#fff;background:#ae342c}}
 @media(hover:hover) and (pointer:fine){.product-gallery > .product-visual:hover img{transform:scale(1.018)}}
 @media(prefers-reduced-motion:reduce){.product-card,.product-gallery > .product-visual img{transition:none}}

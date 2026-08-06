@@ -1,43 +1,48 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useState } from 'react'
 import { AutomotiveScrollHero } from '../components/automotive/AutomotiveScrollHero'
 import { MotorSystemSection } from '../components/automotive/motor/MotorSystemSection'
 import { CatalogSection } from '../components/catalog/CatalogSection'
+import { RouteNotFound } from '../components/navigation/RouteNotFound'
 import { ProductDetail } from '../components/product/ProductDetail'
+import { APP_ROUTES } from '../config/app'
 import { mockProducts } from '../data/mockProducts'
 import { motorSystem } from '../data/vehicleSystems'
+import { useAppNavigation } from '../hooks/useAppNavigation'
 import { usePersistentVehicleSelection } from '../hooks/usePersistentVehicleSelection'
-
-function getProductIdFromPath() {
-  const match = window.location.pathname.match(/^\/productos\/([^/]+)\/?$/)
-  return match?.[1] ? decodeURIComponent(match[1]) : ''
-}
 
 export function HomePage() {
   const [selectedCategoryId, setSelectedCategoryId] = useState('')
-  const [productId, setProductId] = useState(getProductIdFromPath)
   const { vehicle, setVehicle } = usePersistentVehicleSelection()
-  const product = mockProducts.find((item) => item.id === productId)
+  const { navigateToHome, navigateToProduct, route } = useAppNavigation()
+  const product = route.kind === 'product'
+    ? mockProducts.find((item) => item.id === route.productId)
+    : undefined
 
-  useEffect(() => {
-    const handlePopState = () => setProductId(getProductIdFromPath())
-    window.addEventListener('popstate', handlePopState)
-    return () => window.removeEventListener('popstate', handlePopState)
-  }, [])
+  if (route.kind === 'product' && product) {
+    return (
+      <ProductDetail
+        key={product.id}
+        onBack={() => navigateToHome('catalogo-correas-poleas')}
+        onProductSelect={navigateToProduct}
+        onVehicleChange={setVehicle}
+        product={product}
+        vehicle={vehicle}
+      />
+    )
+  }
 
-  const navigateToProduct = useCallback((nextProductId: string) => {
-    window.history.pushState({}, '', `/productos/${encodeURIComponent(nextProductId)}`)
-    setProductId(nextProductId)
-    window.scrollTo({ top: 0, behavior: 'auto' })
-  }, [])
+  if (route.kind !== 'home') {
+    const path = route.kind === 'product'
+      ? APP_ROUTES.product(route.productId)
+      : route.path
 
-  const returnToCatalog = useCallback(() => {
-    window.history.pushState({}, '', '/#catalogo-correas-poleas')
-    setProductId('')
-    window.requestAnimationFrame(() => document.getElementById('catalogo-correas-poleas')?.scrollIntoView())
-  }, [])
-
-  if (product) {
-    return <ProductDetail key={product.id} product={product} vehicle={vehicle} onVehicleChange={setVehicle} onBack={returnToCatalog} onProductSelect={navigateToProduct} />
+    return (
+      <RouteNotFound
+        onCatalog={() => navigateToHome('catalogo-correas-poleas')}
+        onHome={() => navigateToHome()}
+        path={path}
+      />
+    )
   }
 
   return (
@@ -48,7 +53,12 @@ export function HomePage() {
         selectedCategoryId={selectedCategoryId}
         system={motorSystem}
       />
-      <CatalogSection isActive={selectedCategoryId === 'correas-poleas'} onProductSelect={navigateToProduct} onVehicleChange={setVehicle} vehicle={vehicle} />
+      <CatalogSection
+        isActive={selectedCategoryId === 'correas-poleas'}
+        onProductSelect={navigateToProduct}
+        onVehicleChange={setVehicle}
+        vehicle={vehicle}
+      />
     </main>
   )
 }

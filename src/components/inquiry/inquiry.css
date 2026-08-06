@@ -1,4 +1,4 @@
-.inquiry-overlay { position: fixed; z-index: 30; inset: 0; display: flex; justify-content: flex-end; background: rgb(0 0 0 / 68%); }
+.inquiry-overlay { position: fixed; z-index: 30; inset: 0; display: flex; min-height: 100dvh; justify-content: flex-end; background: rgb(0 0 0 / 68%); }
 .inquiry-drawer { width: min(620px, 100%); height: 100%; overflow: auto; color: #eef2f4; background: #0b1016; box-shadow: -20px 0 60px rgb(0 0 0 / 45%); animation: inquiry-in 260ms ease-out both; }
 @keyframes inquiry-in { from { opacity: .5; transform: translateX(32px); } }
 .inquiry-drawer > header { position: sticky; z-index: 2; top: 0; display: flex; justify-content: space-between; padding: 22px 26px; border-bottom: 1px solid rgb(255 255 255 / 12%); background: rgb(11 16 22 / 96%); }
@@ -24,5 +24,5 @@
 .inquiry-success { margin-top: 20px; padding: 18px; border-left: 3px solid #69c28f; background: rgb(44 102 68 / 20%); }.inquiry-success h3,.inquiry-success p{margin:5px 0}
 .inquiry-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 24px; }.inquiry-actions button { min-height: 50px; padding: 10px; border: 1px solid #c84a40; color: #fff; background: #ae342c; }.inquiry-actions button+button{border-color:rgb(255 255 255 / 20%);background:transparent}
 .inquiry-drawer :is(button,input,select,textarea,summary):focus-visible { outline: 2px solid #ef5a4e; outline-offset: 3px; }
-@media(max-width:640px){.inquiry-overlay{align-items:flex-end}.inquiry-drawer{width:100%;height:min(94vh,900px);border-radius:12px 12px 0 0;animation-name:inquiry-up}.inquiry-drawer__content{padding:18px 16px 36px}.inquiry-drawer .vehicle-selector__fields,.inquiry-reasons,.inquiry-actions{grid-template-columns:1fr}@keyframes inquiry-up{from{opacity:.5;transform:translateY(32px)}}}
+@media(max-width:640px){.inquiry-overlay{align-items:flex-end}.inquiry-drawer{width:100%;height:min(94vh,900px);height:min(94dvh,900px);border-radius:12px 12px 0 0;animation-name:inquiry-up}.inquiry-drawer__content{padding:18px 16px calc(36px + env(safe-area-inset-bottom))}.inquiry-drawer .vehicle-selector__fields,.inquiry-reasons,.inquiry-actions{grid-template-columns:1fr}@keyframes inquiry-up{from{opacity:.5;transform:translateY(32px)}}}
 @media(prefers-reduced-motion:reduce){.inquiry-drawer{animation:none}}

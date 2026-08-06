@@ -1,18 +1,12 @@
 import { describeCompatibility } from '../../data/mockVehicles'
 import type { CatalogProduct } from '../../types/catalog'
+import { priceFormatterARS } from '../../utils/catalog'
 import { ProductVisual } from '../product/ProductVisual'
 
 type ProductCardProps = {
   onViewDetail: (product: CatalogProduct) => void
   product: CatalogProduct
 }
-
-const priceFormatter = new Intl.NumberFormat('es-AR', {
-  currency: 'ARS',
-  currencyDisplay: 'narrowSymbol',
-  minimumFractionDigits: 2,
-  style: 'currency',
-})
 
 function getStockState(stock: number) {
   if (stock === 0) return { className: 'is-empty', label: 'Sin stock' }
@@ -31,7 +25,7 @@ export function ProductCard({ onViewDetail, product }: ProductCardProps) {
   return (
     <article className="product-card">
       <div className="product-card__visual">
-        <ProductVisual loading="lazy" product={product} />
+        <ProductVisual image={product.thumbnail} loading="lazy" product={product} />
       </div>
 
       <div className="product-card__body">
@@ -50,7 +44,7 @@ export function ProductCard({ onViewDetail, product }: ProductCardProps) {
         </span>
 
         <div className="product-card__footer">
-          <strong>{priceFormatter.format(product.price)}</strong>
+          <strong>{priceFormatterARS.format(product.price)}</strong>
           <button onClick={() => onViewDetail(product)} type="button">
             Ver detalle
           </button>

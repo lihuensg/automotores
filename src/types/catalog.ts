@@ -24,6 +24,7 @@ export type CatalogProduct = {
   price: number
   stock: number
   image: string
+  thumbnail: string
   images: readonly string[]
   altText: string
   compatibilities: readonly ProductCompatibility[]

@@ -1,6 +1,7 @@
 import { useLayoutEffect, type RefObject } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { ANIMATION_MEDIA } from '../config/app'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -71,11 +72,15 @@ export function useMotorScrollTimeline({
     }
 
     let refreshFrame = 0
-    const isLimitedDevice = ScrollTrigger.isTouch !== 0 || window.innerWidth <= 720
-    const transformOrigin = isLimitedDevice ? '36% 56%' : '28% 56%'
     const compositorTargets = [...images, glow, grid]
+    const media = gsap.matchMedia()
 
     const context = gsap.context(() => {
+      media.add(ANIMATION_MEDIA, (mediaContext) => {
+      const isLimitedDevice = Boolean(mediaContext.conditions?.mobile)
+        || ScrollTrigger.isTouch !== 0
+      const transformOrigin = isLimitedDevice ? '36% 56%' : '28% 56%'
+
       gsap.set(compositorTargets, { willChange: 'opacity, transform' })
       gsap.set(images, {
         autoAlpha: 0,
@@ -150,11 +155,18 @@ export function useMotorScrollTimeline({
         .to(copies[2], { autoAlpha: 0, duration: 0.06, y: -18 }, 0.81)
         .to(actions, { autoAlpha: 1, duration: 0.07, y: 0 }, 0.86)
 
+      window.cancelAnimationFrame(refreshFrame)
       refreshFrame = window.requestAnimationFrame(() => ScrollTrigger.refresh())
+
+      return () => {
+        gsap.set(compositorTargets, { willChange: 'auto' })
+      }
+      })
     }, trigger)
 
     return () => {
       window.cancelAnimationFrame(refreshFrame)
+      media.revert()
       context.revert()
     }
   }, [

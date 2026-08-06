@@ -23,6 +23,7 @@
   position: relative;
   width: min(100%, 1700px);
   min-height: 100vh;
+  min-height: 100dvh;
   margin: 0 auto;
   padding: clamp(72px, 8vw, 124px) clamp(22px, 4vw, 72px) 110px;
 }
@@ -546,7 +547,7 @@
 
 @media (max-width: 760px) {
   .catalog-shell {
-    padding: 72px 18px 76px;
+    padding: 72px 18px calc(76px + env(safe-area-inset-bottom));
   }
 
   .catalog-header__intro {
@@ -621,6 +622,12 @@
 
   .catalog-live-message {
     text-align: left;
+  }
+}
+
+@media (hover: none) {
+  .product-card:hover {
+    transform: none;
   }
 }
 

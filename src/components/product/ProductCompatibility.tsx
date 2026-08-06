@@ -1,12 +1,13 @@
 import { describeCompatibility, resolveSelectedVehicle } from '../../data/mockVehicles'
-import type { CatalogProduct, VehicleSelection } from '../../types/catalog'
+import { EMPTY_VEHICLE_SELECTION, type CatalogProduct, type VehicleSelection } from '../../types/catalog'
+import { isProductCompatible } from '../../utils/catalog'
 import { VehicleSelector } from '../catalog/VehicleSelector'
 
 type Props = { product: CatalogProduct; selection: VehicleSelection; onChange: (value: VehicleSelection) => void; onInquiry: () => void }
 
 export function ProductCompatibility({ product, selection, onChange, onInquiry }: Props) {
   const vehicle = resolveSelectedVehicle(selection)
-  const compatible = vehicle ? product.compatibilities.some((item) => item.modelId === vehicle.modelId && vehicle.numericYear >= item.yearFrom && vehicle.numericYear <= item.yearTo && item.engineIds.includes(vehicle.engineId)) : false
+  const compatible = vehicle ? isProductCompatible(product, vehicle) : false
   return (
     <section className="product-compatibility" aria-labelledby="compatibility-title">
       <div className="product-compatibility__status" data-state={!vehicle ? 'empty' : compatible ? 'compatible' : 'incompatible'}>
@@ -15,7 +16,7 @@ export function ProductCompatibility({ product, selection, onChange, onInquiry }
         {!vehicle && <button onClick={() => document.querySelector<HTMLElement>('#detail-vehicle-selector select')?.focus()} type="button">Seleccionar vehículo</button>}
         {vehicle && !compatible && <button onClick={onInquiry} type="button">Consultar igualmente</button>}
       </div>
-      <div id="detail-vehicle-selector"><VehicleSelector onChange={onChange} onClear={() => onChange({ brandId: '', modelId: '', year: '', engineId: '' })} selection={selection} /></div>
+      <div id="detail-vehicle-selector"><VehicleSelector onChange={onChange} onClear={() => onChange(EMPTY_VEHICLE_SELECTION)} selection={selection} /></div>
       <details><summary>Ver compatibilidad detallada</summary><ul>{product.compatibilities.map((item) => <li key={`${item.modelId}-${item.yearFrom}`}>{describeCompatibility(item)}</li>)}</ul></details>
     </section>
   )
