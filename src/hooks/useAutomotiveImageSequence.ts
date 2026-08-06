@@ -1,6 +1,7 @@
 import { useLayoutEffect, type RefObject } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { ANIMATION_MEDIA } from '../config/app'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -50,10 +51,14 @@ export function useAutomotiveImageSequence({
     }
 
     let refreshFrame = 0
-    const isLimitedDevice = ScrollTrigger.isTouch !== 0 || window.innerWidth <= 720
     const compositorTargets = glow ? [...images, glow] : images
+    const media = gsap.matchMedia()
 
     const context = gsap.context(() => {
+      media.add(ANIMATION_MEDIA, (mediaContext) => {
+      const isLimitedDevice = Boolean(mediaContext.conditions?.mobile)
+        || ScrollTrigger.isTouch !== 0
+
       gsap.set(compositorTargets, { willChange: 'opacity, transform' })
       gsap.set(images, {
         autoAlpha: 0,
@@ -118,11 +123,18 @@ export function useAutomotiveImageSequence({
           .to(glow, { duration: 0.14, opacity: 0.18 }, 0.62)
       }
 
+      window.cancelAnimationFrame(refreshFrame)
       refreshFrame = window.requestAnimationFrame(() => ScrollTrigger.refresh())
+
+      return () => {
+        gsap.set(compositorTargets, { willChange: 'auto' })
+      }
+      })
     }, trigger)
 
     return () => {
       window.cancelAnimationFrame(refreshFrame)
+      media.revert()
       context.revert()
     }
   }, [

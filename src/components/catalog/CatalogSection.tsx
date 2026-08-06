@@ -1,13 +1,16 @@
 import { useMemo, useState } from 'react'
 import { mockProducts } from '../../data/mockProducts'
-import { getVehicleBrand } from '../../data/mockVehicles'
 import {
   EMPTY_CATALOG_FILTERS,
   EMPTY_VEHICLE_SELECTION,
   type CatalogFilters,
-  type CatalogProduct,
   type VehicleSelection,
 } from '../../types/catalog'
+import {
+  matchesAvailability,
+  matchesVehicleSelection,
+  normalizeSearchText,
+} from '../../utils/catalog'
 import { CatalogEmptyState } from './CatalogEmptyState'
 import { CatalogHeader } from './CatalogHeader'
 import { ProductFilters } from './ProductFilters'
@@ -22,42 +25,6 @@ type CatalogSectionProps = {
   vehicle: VehicleSelection
 }
 
-function normalizeText(value: string) {
-  return value
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .toLocaleLowerCase('es')
-}
-
-function matchesAvailability(product: CatalogProduct, availability: CatalogFilters['availability']) {
-  if (!availability) return true
-  if (availability === 'out-of-stock') return product.stock === 0
-  if (availability === 'low-stock') return product.stock > 0 && product.stock <= 3
-  return product.stock > 3
-}
-
-function matchesVehicle(product: CatalogProduct, selection: VehicleSelection) {
-  if (!selection.brandId) return true
-
-  const selectedBrand = getVehicleBrand(selection.brandId)
-  const brandModelIds = selectedBrand?.models.map((model) => model.id) ?? []
-  const selectedYear = selection.year ? Number(selection.year) : null
-
-  return product.compatibilities.some((compatibility) => {
-    const matchesModel = selection.modelId
-      ? compatibility.modelId === selection.modelId
-      : brandModelIds.includes(compatibility.modelId)
-    const matchesYear = selectedYear
-      ? selectedYear >= compatibility.yearFrom && selectedYear <= compatibility.yearTo
-      : true
-    const matchesEngine = selection.engineId
-      ? compatibility.engineIds.includes(selection.engineId)
-      : true
-
-    return matchesModel && matchesYear && matchesEngine
-  })
-}
-
 export function CatalogSection({
   isActive,
   onProductSelect,
@@ -69,12 +36,12 @@ export function CatalogSection({
   const [isFiltersOpen, setIsFiltersOpen] = useState(false)
 
   const filteredProducts = useMemo(() => {
-    const normalizedSearch = normalizeText(search.trim())
+    const normalizedSearch = normalizeSearchText(search.trim())
     const minPrice = filters.minPrice ? Number(filters.minPrice) : null
     const maxPrice = filters.maxPrice ? Number(filters.maxPrice) : null
 
     return mockProducts.filter((product) => {
-      const searchableText = normalizeText(
+      const searchableText = normalizeSearchText(
         `${product.name} ${product.sku} ${product.brand} ${product.category}`,
       )
 
@@ -85,7 +52,7 @@ export function CatalogSection({
         matchesAvailability(product, filters.availability) &&
         (minPrice === null || product.price >= minPrice) &&
         (maxPrice === null || product.price <= maxPrice) &&
-        matchesVehicle(product, vehicle)
+        matchesVehicleSelection(product, vehicle)
       )
     })
   }, [filters, search, vehicle])
@@ -103,6 +70,7 @@ export function CatalogSection({
       className="catalog-section"
       data-active={isActive || undefined}
       id="catalogo-correas-poleas"
+      tabIndex={-1}
     >
       <div className="catalog-shell">
         <CatalogHeader

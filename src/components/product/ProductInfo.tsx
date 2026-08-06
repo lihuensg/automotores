@@ -1,20 +1,60 @@
 import type { CatalogProduct } from '../../types/catalog'
+import { priceFormatterARS } from '../../utils/catalog'
 
-const price = new Intl.NumberFormat('es-AR', { style: 'currency', currency: 'ARS', currencyDisplay: 'narrowSymbol', minimumFractionDigits: 2 })
+type ProductInfoProps = {
+  onInquiry: () => void
+  onQuantityChange: (value: number) => void
+  product: CatalogProduct
+  quantity: number
+}
 
-type Props = { product: CatalogProduct; quantity: number; onQuantityChange: (value: number) => void; onInquiry: () => void }
+function normalizeQuantity(value: string): number {
+  const quantity = Number(value)
+  if (!Number.isFinite(quantity)) return 1
+  return Math.min(99, Math.max(1, Math.trunc(quantity)))
+}
 
-export function ProductInfo({ product, quantity, onQuantityChange, onInquiry }: Props) {
+export function ProductInfo({
+  onInquiry,
+  onQuantityChange,
+  product,
+  quantity,
+}: ProductInfoProps) {
+  const stockLabel = product.stock === 0
+    ? 'Sin stock'
+    : product.stock <= 3
+      ? `Últimas ${product.stock} unidades`
+      : `En stock · ${product.stock} unidades disponibles`
+
   return (
     <div className="product-info">
-      <span className="product-detail__eyebrow">{product.brand} · SKU {product.sku}</span>
-      <h1>{product.name}</h1>
+      <span className="product-detail__eyebrow">
+        {product.brand} · SKU {product.sku}
+      </span>
+      <h1 id="product-title">{product.name}</h1>
       <p className="product-info__part">Código de pieza {product.partNumber}</p>
-      <p className="product-info__stock">{product.stock === 0 ? 'Sin stock' : product.stock <= 3 ? `Últimas ${product.stock} unidades` : `En stock · ${product.stock} unidades disponibles`}</p>
+      <p className="product-info__stock">{stockLabel}</p>
       <p className="product-info__description">{product.description}</p>
-      <div className="product-info__price"><span>Precio de referencia</span><strong>{price.format(product.price)}</strong><small>El precio y la disponibilidad se confirman al realizar la consulta.</small></div>
-      <label className="product-info__quantity"><span>Cantidad requerida</span><input min="1" max="99" onChange={(event) => onQuantityChange(Math.max(1, Number(event.target.value)))} type="number" value={quantity} /></label>
-      <div className="product-info__actions"><button onClick={onInquiry} type="button">Consultar este repuesto</button><button onClick={onInquiry} type="button">Consultar por WhatsApp</button></div>
+      <div className="product-info__price">
+        <span>Precio de referencia</span>
+        <strong>{priceFormatterARS.format(product.price)}</strong>
+        <small>El precio y la disponibilidad se confirman al realizar la consulta.</small>
+      </div>
+      <label className="product-info__quantity">
+        <span>Cantidad requerida</span>
+        <input
+          inputMode="numeric"
+          max="99"
+          min="1"
+          onChange={(event) => onQuantityChange(normalizeQuantity(event.target.value))}
+          type="number"
+          value={quantity}
+        />
+      </label>
+      <div className="product-info__actions">
+        <button onClick={onInquiry} type="button">Consultar este repuesto</button>
+        <button onClick={onInquiry} type="button">Consultar por WhatsApp</button>
+      </div>
     </div>
   )
 }

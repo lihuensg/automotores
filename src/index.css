@@ -22,6 +22,7 @@ body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
+  min-height: 100dvh;
   overflow-x: hidden;
 }
 
@@ -34,6 +35,81 @@ select {
 
 #root {
   min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.route-state {
+  display: grid;
+  min-height: 100vh;
+  min-height: 100dvh;
+  place-content: center;
+  justify-items: start;
+  padding: clamp(24px, 6vw, 88px);
+  color: #edf1f4;
+  background: radial-gradient(circle at 20% 45%, rgb(65 117 147 / 20%), transparent 35%), #090d12;
+}
+
+.route-state > span {
+  color: #ef5a4e;
+  font: 0.65rem ui-monospace, monospace;
+  letter-spacing: 0.16em;
+}
+
+.route-state h1 {
+  max-width: 12ch;
+  margin: 16px 0 0;
+  font-size: clamp(2.5rem, 7vw, 6rem);
+  letter-spacing: -0.055em;
+  line-height: 0.95;
+}
+
+.route-state p {
+  max-width: 42rem;
+  margin: 24px 0 0;
+  color: #aeb7be;
+  line-height: 1.6;
+}
+
+.route-state code {
+  overflow-wrap: anywhere;
+  color: #c6e2f1;
+}
+
+.route-state > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 30px;
+}
+
+.route-state button {
+  min-height: 46px;
+  padding: 11px 16px;
+  border: 1px solid #c64a40;
+  color: #fff;
+  background: #ae342c;
+  cursor: pointer;
+}
+
+.route-state button + button {
+  border-color: rgb(255 255 255 / 20%);
+  background: transparent;
+}
+
+.route-state button:focus-visible {
+  outline: 2px solid #ef5a4e;
+  outline-offset: 3px;
 }
 
 ::selection {

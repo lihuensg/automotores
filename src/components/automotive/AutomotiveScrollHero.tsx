@@ -32,6 +32,7 @@ export function AutomotiveScrollHero() {
   return (
     <section
       className="automotive-hero"
+      data-error={hasError || undefined}
       data-ready={isReady || undefined}
       data-reduced-motion={prefersReducedMotion || undefined}
       id="top"

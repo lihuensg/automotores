@@ -7,6 +7,7 @@ import type {
   InquiryReason,
   ProductInquiry,
 } from '../types/inquiry'
+import { readStorageString, writeStorage } from '../utils/storage'
 
 const CUSTOMER_KEYS = {
   fullName: 'motive:customer-name',
@@ -16,10 +17,10 @@ const CUSTOMER_KEYS = {
 
 function initialCustomer(): InquiryCustomer {
   return {
-    fullName: window.localStorage.getItem(CUSTOMER_KEYS.fullName) ?? '',
-    phone: window.localStorage.getItem(CUSTOMER_KEYS.phone) ?? '',
+    fullName: readStorageString(CUSTOMER_KEYS.fullName),
+    phone: readStorageString(CUSTOMER_KEYS.phone),
     email: '',
-    locality: window.localStorage.getItem(CUSTOMER_KEYS.locality) ?? '',
+    locality: readStorageString(CUSTOMER_KEYS.locality),
   }
 }
 
@@ -53,9 +54,9 @@ export function useProductInquiry(product: CatalogProduct, quantity: number, veh
   const [isSuccess, setIsSuccess] = useState(false)
 
   useEffect(() => {
-    window.localStorage.setItem(CUSTOMER_KEYS.fullName, customer.fullName)
-    window.localStorage.setItem(CUSTOMER_KEYS.phone, customer.phone)
-    window.localStorage.setItem(CUSTOMER_KEYS.locality, customer.locality ?? '')
+    writeStorage(CUSTOMER_KEYS.fullName, customer.fullName)
+    writeStorage(CUSTOMER_KEYS.phone, customer.phone)
+    writeStorage(CUSTOMER_KEYS.locality, customer.locality ?? '')
   }, [customer.fullName, customer.locality, customer.phone])
 
   const inquiry = useMemo<ProductInquiry>(() => ({

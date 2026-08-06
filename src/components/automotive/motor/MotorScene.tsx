@@ -25,9 +25,9 @@ export function MotorScene({
             alt=""
             className="motor-scene__image"
             decoding="async"
-            fetchPriority="low"
+            fetchPriority={index === 0 ? 'auto' : 'low'}
             height={941}
-            loading="eager"
+            loading="lazy"
             ref={(node) => {
               imageRefs.current[index] = node
             }}
