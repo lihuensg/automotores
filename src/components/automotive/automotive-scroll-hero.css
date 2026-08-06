@@ -1,0 +1,567 @@
+.automotive-hero {
+  position: relative;
+  height: 650vh;
+  height: 650svh;
+  background: #06080c;
+}
+
+.automotive-hero__sticky {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.automotive-scene,
+.automotive-interface {
+  position: absolute;
+  inset: 0;
+}
+
+.automotive-scene {
+  z-index: 0;
+  overflow: hidden;
+  background: #07101a;
+  contain: layout paint style;
+}
+
+.automotive-scene__picture {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+.automotive-scene__image {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  opacity: 0;
+  transform: scale(1);
+  transform-origin: 36% 55%;
+  visibility: hidden;
+}
+
+.automotive-scene__image:first-child {
+  opacity: 1;
+  visibility: visible;
+}
+
+.automotive-scene__glow,
+.automotive-scene__shade,
+.automotive-scene__grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.automotive-scene__glow {
+  background: radial-gradient(
+    circle at 38% 55%,
+    rgb(122 181 221 / 22%) 0%,
+    rgb(50 99 139 / 9%) 32%,
+    transparent 60%
+  );
+  opacity: 0.2;
+}
+
+.automotive-scene__shade {
+  background:
+    linear-gradient(90deg, transparent 30%, rgb(3 5 9 / 20%) 50%, rgb(3 5 9 / 88%) 100%),
+    radial-gradient(ellipse at center, transparent 45%, rgb(0 0 0 / 58%) 110%);
+}
+
+.automotive-scene__grain {
+  background-image: repeating-radial-gradient(
+    circle at 20% 40%,
+    rgb(255 255 255 / 18%) 0 0.45px,
+    transparent 0.65px 3px
+  );
+  background-size: 5px 5px;
+  opacity: 0.022;
+}
+
+.automotive-header {
+  position: absolute;
+  z-index: 4;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 28px clamp(22px, 4vw, 64px);
+  pointer-events: none;
+}
+
+.automotive-header a {
+  color: #f4f6f8;
+  font-size: 0.73rem;
+  font-weight: 780;
+  letter-spacing: 0.18em;
+  text-decoration: none;
+  pointer-events: auto;
+}
+
+.automotive-header a span {
+  color: #de493f;
+}
+
+.automotive-header a:focus-visible,
+.automotive-button:focus-visible,
+.automotive-categories button:focus-visible,
+.automotive-categories a:focus-visible {
+  border-radius: 2px;
+  outline: 2px solid #f26357;
+  outline-offset: 5px;
+}
+
+.automotive-header p {
+  margin: 0;
+  color: #9ca4ae;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.automotive-interface {
+  z-index: 2;
+  pointer-events: none;
+}
+
+.automotive-copy {
+  position: absolute;
+  top: 48%;
+  right: clamp(28px, 6vw, 108px);
+  width: min(38rem, 39vw);
+  transform: translateY(-50%);
+}
+
+.automotive-copy__chapter {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  opacity: 0;
+  visibility: hidden;
+}
+
+.automotive-copy__chapter:first-child {
+  opacity: 1;
+  visibility: visible;
+}
+
+.automotive-copy__index {
+  display: block;
+  margin-bottom: 16px;
+  color: #ef5a4e;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+}
+
+.automotive-copy h1,
+.automotive-copy h2 {
+  max-width: 11ch;
+  margin: 0;
+  color: #f4f6f8;
+  font-size: clamp(2.4rem, 4.6vw, 5.4rem);
+  font-weight: 620;
+  letter-spacing: -0.055em;
+  line-height: 0.94;
+  text-wrap: balance;
+  text-shadow: 0 5px 28px rgb(0 0 0 / 42%);
+}
+
+.automotive-copy p {
+  max-width: 38rem;
+  margin: 22px 0 0;
+  color: #c1c7ce;
+  font-size: clamp(0.95rem, 1.15vw, 1.12rem);
+  line-height: 1.55;
+  text-wrap: balance;
+}
+
+.automotive-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 32px;
+  margin-top: 28px;
+  padding: 13px 17px;
+  border: 1px solid rgb(255 255 255 / 24%);
+  border-radius: 2px;
+  color: #f4f6f8;
+  background: rgb(7 10 15 / 46%);
+  font-size: 0.77rem;
+  font-weight: 680;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: border-color 180ms ease, background-color 180ms ease;
+}
+
+.automotive-button:hover {
+  border-color: #f26357;
+  background: rgb(222 73 63 / 18%);
+}
+
+.automotive-button span {
+  color: #ef5a4e;
+  font-size: 1rem;
+}
+
+.automotive-categories {
+  position: absolute;
+  right: clamp(28px, 6vw, 108px);
+  bottom: clamp(34px, 5vh, 60px);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+  width: min(38rem, 39vw);
+  opacity: 0;
+  visibility: hidden;
+}
+
+.automotive-categories button,
+.automotive-categories a {
+  display: flex;
+  align-items: center;
+  min-height: 38px;
+  padding: 8px 10px;
+  border: 1px solid rgb(255 255 255 / 14%);
+  border-radius: 2px;
+  color: #c9ced4;
+  background: rgb(7 10 15 / 58%);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-align: left;
+  text-decoration: none;
+  text-transform: uppercase;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: border-color 180ms ease, color 180ms ease;
+}
+
+.automotive-categories button:hover,
+.automotive-categories a:hover {
+  border-color: rgb(242 99 87 / 65%);
+  color: #fff;
+}
+
+.automotive-systems-anchor {
+  position: absolute;
+  top: 86%;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+
+.automotive-progress {
+  position: absolute;
+  top: 50%;
+  left: clamp(18px, 2.4vw, 44px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  color: #8d97a2;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 0.56rem;
+  letter-spacing: 0.1em;
+  transform: translateY(-50%);
+}
+
+.automotive-progress > i {
+  position: relative;
+  display: block;
+  width: 1px;
+  height: 112px;
+  overflow: hidden;
+  background: rgb(255 255 255 / 20%);
+}
+
+.automotive-progress > i > span {
+  position: absolute;
+  inset: 0;
+  display: block;
+  background: #ef5a4e;
+  transform: scaleY(0);
+  transform-origin: top center;
+}
+
+.automotive-hint {
+  position: absolute;
+  bottom: 26px;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #949ca5;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transform: translateX(-50%);
+}
+
+.automotive-hint i {
+  position: relative;
+  display: block;
+  width: 34px;
+  height: 1px;
+  overflow: hidden;
+  background: rgb(255 255 255 / 22%);
+}
+
+.automotive-hint i::after {
+  position: absolute;
+  inset: 0;
+  width: 50%;
+  background: #ef5a4e;
+  content: '';
+  animation: automotive-hint 1.8s ease-in-out infinite;
+  transform: translateX(-110%);
+}
+
+@keyframes automotive-hint {
+  0% {
+    transform: translateX(-110%);
+  }
+  60%,
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+.automotive-loader {
+  position: absolute;
+  z-index: 5;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 14px;
+  border: 1px solid rgb(255 255 255 / 13%);
+  border-radius: 999px;
+  color: #c7ccd2;
+  background: rgb(4 7 11 / 86%);
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transform: translate(-50%, -50%);
+}
+
+.automotive-loader > span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ef5a4e;
+  animation: automotive-loader 900ms ease-in-out infinite alternate;
+}
+
+@keyframes automotive-loader {
+  to {
+    opacity: 0.35;
+    transform: scale(0.72);
+  }
+}
+
+@media (max-width: 1024px) {
+  .automotive-copy,
+  .automotive-categories {
+    right: 34px;
+    width: min(32rem, 44vw);
+  }
+
+  .automotive-copy h1,
+  .automotive-copy h2 {
+    font-size: clamp(2.2rem, 5vw, 4.2rem);
+  }
+}
+
+@media (max-width: 720px) {
+  .automotive-hero {
+    height: 480vh;
+    height: 480svh;
+  }
+
+  .automotive-header {
+    padding: 22px;
+  }
+
+  .automotive-header p,
+  .automotive-progress {
+    display: none;
+  }
+
+  .automotive-scene__image {
+    object-position: 38% center;
+    transform-origin: 38% 55%;
+  }
+
+  .automotive-scene__grain {
+    display: none;
+  }
+
+  .automotive-scene__shade {
+    background:
+      linear-gradient(0deg, rgb(3 5 9 / 94%) 0%, rgb(3 5 9 / 52%) 35%, transparent 68%),
+      radial-gradient(ellipse at center, transparent 34%, rgb(0 0 0 / 54%) 108%);
+  }
+
+  .automotive-copy {
+    top: auto;
+    right: 22px;
+    bottom: 184px;
+    left: 22px;
+    width: auto;
+    transform: none;
+  }
+
+  .automotive-copy h1,
+  .automotive-copy h2 {
+    max-width: 13ch;
+    font-size: clamp(2.15rem, 10.7vw, 3.65rem);
+  }
+
+  .automotive-copy p {
+    max-width: 36rem;
+    margin-top: 14px;
+    font-size: 0.88rem;
+    line-height: 1.45;
+  }
+
+  .automotive-button {
+    margin-top: 18px;
+    padding: 11px 14px;
+  }
+
+  .automotive-categories {
+    right: 22px;
+    bottom: 56px;
+    left: 22px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: auto;
+  }
+
+  .automotive-categories button,
+  .automotive-categories a {
+    min-height: 34px;
+    padding: 7px;
+    font-size: 0.58rem;
+  }
+
+  .automotive-hint {
+    bottom: 18px;
+    white-space: nowrap;
+  }
+}
+
+.automotive-hero[data-reduced-motion='true'] {
+  height: auto;
+}
+
+.automotive-hero[data-reduced-motion='true'] .automotive-hero__sticky {
+  position: relative;
+  height: auto;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: hidden;
+}
+
+.automotive-hero[data-reduced-motion='true'] .automotive-scene__image {
+  opacity: 0;
+  visibility: hidden;
+  transform: none;
+}
+
+.automotive-hero[data-reduced-motion='true']
+  .automotive-scene__picture:nth-child(3)
+  .automotive-scene__image {
+  opacity: 1;
+  visibility: visible;
+}
+
+.automotive-hero[data-reduced-motion='true'] .automotive-interface {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 130px clamp(22px, 6vw, 90px) 64px;
+}
+
+.automotive-hero[data-reduced-motion='true'] .automotive-copy {
+  position: static;
+  display: grid;
+  gap: 28px;
+  width: min(46rem, 100%);
+  transform: none;
+}
+
+.automotive-hero[data-reduced-motion='true'] .automotive-copy__chapter {
+  position: static;
+  padding-top: 18px;
+  border-top: 1px solid rgb(255 255 255 / 18%);
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+.automotive-hero[data-reduced-motion='true'] .automotive-copy h1,
+.automotive-hero[data-reduced-motion='true'] .automotive-copy h2 {
+  max-width: 16ch;
+  font-size: clamp(1.65rem, 4vw, 2.8rem);
+  line-height: 1.02;
+}
+
+.automotive-hero[data-reduced-motion='true'] .automotive-copy p {
+  margin-top: 10px;
+}
+
+.automotive-hero[data-reduced-motion='true'] .automotive-button {
+  margin-top: 15px;
+}
+
+.automotive-hero[data-reduced-motion='true'] .automotive-categories {
+  position: static;
+  margin-top: 34px;
+  width: min(46rem, 100%);
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .automotive-hint i::after,
+  .automotive-loader > span {
+    animation: none;
+  }
+
+  .automotive-button,
+  .automotive-categories button,
+  .automotive-categories a {
+    transition: none;
+  }
+}
+
+@media (update: slow) {
+  .automotive-scene__grain {
+    display: none;
+  }
+
+  .automotive-hint i::after {
+    animation: none;
+    transform: none;
+  }
+}
